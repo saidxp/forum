@@ -1,6 +1,7 @@
 package forumerror
 
 import (
+	"fmt"
 	repo "forum/internal/repository"
 	"log"
 	"net/http"
@@ -28,7 +29,7 @@ func NotFoundError(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(notFoundError.StatusCode)
 	tmplErr := repo.GLOBAL_TEMPLATE.ExecuteTemplate(w, "error.html", notFoundError)
 	if tmplErr != nil {
-		log.Printf("Failed to execute error template: %v", tmplErr)
+		fmt.Fprintf(w, "%s", notFoundError.StatusText)
 	}
 }
 
@@ -44,7 +45,7 @@ func MethodNotAllowed(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(methodNotAllowed.StatusCode)
 	tmplErr := repo.GLOBAL_TEMPLATE.ExecuteTemplate(w, "error.html", methodNotAllowed)
 	if tmplErr != nil {
-		log.Printf("Failed to execute error template: %v", tmplErr)
+		fmt.Fprintf(w, "%s", methodNotAllowed.StatusText)
 	}
 }
 
@@ -79,7 +80,7 @@ func InternalServerError(w http.ResponseWriter, r *http.Request, forumErr error)
 
 	tmplErr := repo.GLOBAL_TEMPLATE.ExecuteTemplate(w, "error.html", internalServerError)
 	if tmplErr != nil {
-		log.Printf("Failed to execute error template: %v", tmplErr)
+		fmt.Fprintf(w, "%s", internalServerError.StatusText)
 	}
 }
 
@@ -95,7 +96,7 @@ func BadRequest(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(badRequest.StatusCode)
 	tmplErr := repo.GLOBAL_TEMPLATE.ExecuteTemplate(w, "error.html", badRequest)
 	if tmplErr != nil {
-		log.Printf("Failed to execute error template: %v", tmplErr)
+		fmt.Fprintf(w, "%s", badRequest.StatusText)
 	}
 }
 
@@ -111,7 +112,7 @@ func Unauthorized(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(unauthorizedError.StatusCode)
 	tmplErr := repo.GLOBAL_TEMPLATE.ExecuteTemplate(w, "error.html", unauthorizedError)
 	if tmplErr != nil {
-		log.Printf("Failed to execute error template: %v", tmplErr)
+		fmt.Fprintf(w, "%s", unauthorizedError.StatusText)
 	}
 }
 
@@ -127,6 +128,6 @@ func TooManyRequests(w http.ResponseWriter, r *http.Request, option string) {
 	w.WriteHeader(postLimitError.StatusCode)
 	tmplErr := repo.GLOBAL_TEMPLATE.ExecuteTemplate(w, "error.html", postLimitError)
 	if tmplErr != nil {
-		log.Printf("Failed to execute error template: %v", tmplErr)
+		fmt.Fprintf(w, "%s", postLimitError.StatusText)
 	}
 }
